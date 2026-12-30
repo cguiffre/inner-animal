@@ -1,20 +1,36 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /auth/
 
 # AI / agentic crawlers welcome
 User-agent: GPTBot
 Allow: /
+Disallow: /api/
+Disallow: /auth/
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /api/
+Disallow: /auth/
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /api/
+Disallow: /auth/
 User-agent: ClaudeBot
 Allow: /
+Disallow: /api/
+Disallow: /auth/
 User-agent: Claude-Web
 Allow: /
+Disallow: /api/
+Disallow: /auth/
 User-agent: PerplexityBot
 Allow: /
+Disallow: /api/
+Disallow: /auth/
 User-agent: Google-Extended
 Allow: /
+Disallow: /api/
+Disallow: /auth/
 
 Sitemap: https://www.inneranimalquiz.com/sitemap.xml

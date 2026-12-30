@@ -10,6 +10,7 @@
 <meta name="theme-color" content="#6d4bd4"/>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+<link rel="preload" as="image" href="images/inner-animal-banner.webp" fetchpriority="high"/>
 <!-- Open Graph -->
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Inner Animal"/>
@@ -33,7 +34,8 @@
   "applicationCategory": "GameApplication",
   "operatingSystem": "Any",
   "description": "A free personality quiz that matches you to your inner animal from 130 real species across Land, Air, and Water.",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "@id": "https://www.squirrelantics.com/#organization", "name": "Squirrel Antics", "url": "https://www.squirrelantics.com/" }
 }
 </script>
 <!-- build: v1.3 warm redesign + full coverage + webp -->
@@ -93,6 +95,10 @@
   .opt{cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
   .opt.selected{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
   .card h3,.card h4{margin:2px 0 0 0}
+  /* h3 for heading order, sized like the h4 it replaced */
+  .card h3.card-title{font-size:1rem;font-weight:700;letter-spacing:normal}
+  /* reserve the empty app's height so the footer doesn't jump when it renders */
+  @media (scripting:enabled){#app:empty{min-height:100vh}}
   .muted{color:var(--muted)}
   .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--panel-2);color:var(--muted);padding:4px 9px;border-radius:999px;font-size:12px;font-weight:500}
   .traits{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
@@ -380,7 +386,7 @@
 
 /* Every view shares the banner artwork over a blended-realms gradient fallback */
 .hero-banner{background:
-  url("images/inner-animal-banner.png") center/cover no-repeat,
+  url("images/inner-animal-banner.webp") center/cover no-repeat,
   linear-gradient(120deg, var(--land-tint), var(--air-tint) 55%, var(--water-tint));
   border-color:#16283f}
 /* Dark banner art → light overlay text on every view */
@@ -407,7 +413,7 @@
 <header>
   <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:14px;">
     <div class="brand">
-      <img class="logo" src="images/inner-animal-logo.png" alt="Inner Animal logo"/>
+      <img class="logo" src="images/inner-animal-logo.webp" alt="Inner Animal logo" width="52" height="52"/>
       <h1>Inner Animal</h1>
     </div>
     <nav>
@@ -421,8 +427,12 @@
 
   </div>
 </header>
+<noscript><div class="wrap">
+  <p>Inner Animal is a free personality quiz that matches you to your inner animal from 130 real species across Land, Air, and Water, from familiar favorites to genuinely bizarre creatures.</p>
+  <p>It is for anyone curious which animal fits them. Answer 34 quick questions about temperament, work style, social energy and habitat. No sign-up is needed to play. The quiz needs JavaScript to run.</p>
+</div></noscript>
 <main class="wrap" id="app"></main>
-<footer class="wrap small">© 2025 Inner Animal. This playful quiz uses “animal archetype” language out of respect for Indigenous cultural terms.</footer>
+<footer class="wrap small">© 2025 Inner Animal. This playful quiz uses “animal archetype” language out of respect for Indigenous cultural terms. <a href="https://www.squirrelantics.com/" style="color:inherit">By Squirrel Antics</a></footer>
 
 <script src="animal_data.js"></script>
 <script src="animal_readings.js"></script>
@@ -1007,7 +1017,7 @@ const Views={
           </div>
           <div>
             <div class="card">
-              <h4>Add your name <span class="muted small" style="font-weight:400">(optional)</span><span class="info" role="button" tabindex="0" aria-label="About names" onclick="this.classList.toggle('open');event.stopPropagation()">i<span class="tip">No sign-up needed. A name only keeps your results apart from others who use this device.</span></span></h4>
+              <h3 class="card-title">Add your name <span class="muted small" style="font-weight:400">(optional)</span><span class="info" role="button" tabindex="0" aria-label="About names" onclick="this.classList.toggle('open');event.stopPropagation()">i<span class="tip">No sign-up needed. A name only keeps your results apart from others who use this device.</span></span></h3>
               <div class="row cols-2">
                 <input id="newUser" placeholder="Enter username" style="padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--panel);color:var(--text)"/>
                 <button class="btn" onclick="(function(){const u=document.getElementById('newUser').value.trim();if(u){App.setUser(u); const has=(App.state.users[u]&&App.state.users[u].results&&App.state.users[u].results.length>0); if(has){App.nav('results');} else {App.startQuiz();}}})()">Go</button>
@@ -1025,7 +1035,7 @@ const Views={
         <div class="card" onclick="App.setUser('${u.username}'); (App.state.users['${u.username}'].results.length?App.nav('results'):App.nav('quiz'))">
           <button class="btn-delete" onclick="event.stopPropagation(); App.deleteUser('${u.username}')" title="Delete user @${u.username}" aria-label="Delete user @${u.username}">×</button>
           ${AnimalSVGById('user-'+u.username, '@'+u.username)}
-          <h4>@${u.username}</h4>
+          <h3 class="card-title">@${u.username}</h3>
           <div class="muted small">${u.results.length} result(s)</div>
         </div>`).join('')||'<div class="muted small">No users yet.</div>';
     }

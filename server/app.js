@@ -35,9 +35,7 @@ function createApp() {
     },
   }));
 
-  // SPA-style fallback to the quiz for any unknown GET (it's a single page).
-  app.get('*', (_req, res) => res.sendFile(path.join(config.staticDir, 'index.html')));
-
+  // No catch-all: routing is by hash, so "/" is the only page and anything unknown is a 404.
   return app;
 }
 
