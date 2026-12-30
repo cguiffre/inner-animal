@@ -27,7 +27,7 @@ function createApp() {
   // staticDir is the repo root, so only the site's own files may leave it (2026-12-30: source and notes were
   // public). images/ gets its own root, which `images/../` can't climb out of.
   const files = ['animal_data.js', 'animal_readings.js', 'quiz_logic.js', 'favicon.svg', 'apple-touch-icon.png',
-    'og-image.png', 'robots.txt', 'sitemap.xml', 'llms.txt'];
+    'og-image.png', 'robots.txt', 'sitemap.xml', 'llms.txt', 'googleda7f3020ca4b77e1.html'];
   const cached = /\.(webp|png|svg|jpg|jpeg)$/i; // long-cache the immutable-ish assets; keep HTML fresh
   const setHeaders = (res, filePath) => {
     if (cached.test(filePath)) res.setHeader('Cache-Control', 'public, max-age=604800, immutable');
