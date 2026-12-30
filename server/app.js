@@ -24,16 +24,25 @@ function createApp() {
   // Health check for Railway.
   app.get('/healthz', (_req, res) => res.type('text').send('ok'));
 
-  // Long-cache the immutable-ish assets; keep HTML fresh.
-  app.use(express.static(config.staticDir, {
-    setHeaders(res, filePath) {
-      if (/\.(webp|png|svg|jpg|jpeg|woff2?)$/i.test(filePath)) {
-        res.setHeader('Cache-Control', 'public, max-age=604800, immutable');
-      } else if (filePath.endsWith('index.html')) {
-        res.setHeader('Cache-Control', 'no-cache');
-      }
-    },
-  }));
+  // staticDir is the repo root, so only the site's own files may leave it (2026-12-30: source and notes were
+  // public). images/ gets its own root, which `images/../` can't climb out of.
+  const files = ['animal_data.js', 'animal_readings.js', 'quiz_logic.js', 'favicon.svg', 'apple-touch-icon.png',
+    'og-image.png', 'robots.txt', 'sitemap.xml', 'llms.txt'];
+  const cached = /\.(webp|png|svg|jpg|jpeg)$/i; // long-cache the immutable-ish assets; keep HTML fresh
+  const setHeaders = (res, filePath) => {
+    if (cached.test(filePath)) res.setHeader('Cache-Control', 'public, max-age=604800, immutable');
+  };
+  app.use('/images', express.static(path.join(config.staticDir, 'images'), { setHeaders }));
+  app.get(['/', '/index.html'], (_req, res) => {
+    res.sendFile(path.join(config.staticDir, 'index.html'), { headers: { 'Cache-Control': 'no-cache' } });
+  });
+  for (const f of files) {
+    app.get(`/${f}`, (_req, res) => {
+      const file = path.join(config.staticDir, f);
+      setHeaders(res, file);
+      res.sendFile(file);
+    });
+  }
 
   // No catch-all: routing is by hash, so "/" is the only page and anything unknown is a 404.
   return app;
